@@ -69,3 +69,8 @@ set_tests_properties(TestShaingCallenQS PROPERTIES LABELS "quick")
 
 add_subdirectory(vmec)
 add_subdirectory(precession)
+
+add_executable(test_flock_helicity.x test_flock_helicity.f90)
+target_link_libraries(test_flock_helicity.x rabe_lib helpers_lib)
+add_test(NAME TestFlockHelicity COMMAND test_flock_helicity.x)
+set_tests_properties(TestFlockHelicity PROPERTIES LABELS "quick")
