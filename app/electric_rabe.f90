@@ -29,7 +29,6 @@ program electric_rabe
                          M_pol, &
                          N_tor, &
                          s_tor, &
-                         sign_sqrtg, &
                          max_n_fieldlines
     use read_precession, only: read_precession_namelist
     use read_precession, only: Omega_hat, &
@@ -181,8 +180,8 @@ program electric_rabe
 
             end do
         end do
-        lambda_off = lambda_off*0.75_dp/covariant_factor*sign_sqrtg
-        lambda_off_modes = lambda_off_modes*0.75_dp/covariant_factor*sign_sqrtg
+        lambda_off = lambda_off*0.75_dp/covariant_factor
+        lambda_off_modes = lambda_off_modes*0.75_dp/covariant_factor
         if (field%has_nabla_s) then
             average_nabla_s = calc_average_nabla_s(flock, field)
             lambda_off = lambda_off/average_nabla_s
