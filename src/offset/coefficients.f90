@@ -130,21 +130,24 @@ contains
     !! Computes the factor to convert bootstrap coefficients so that
     !! they can be used with gradients of the "effective radius" r, defined by
     !! dV/dr = S, where V is the enclosed volume and S the flux surface area.
-    function calc_gradient_scaling_factor_r_eff(average_nabla_s, psi_tor_edge, &
-                                                sign_sqrtg) result(dr_dAtheta)
-        real(dp), intent(in) :: average_nabla_s
-            !! from calc_average_nabla_s
-        real(dp), intent(in) :: psi_tor_edge
-            !! total toroidal flux at the plasma edge in Weber
+    function calc_gradient_scaling_factor_r_eff(flock, field, sign_sqrtg) &
+        result(dr_dAtheta)
+        type(flock_of_fieldlines_t), intent(in) :: flock
+        type(boozer_field_t), intent(in) :: field
+            !! with has_nabla_s (VMEC input)
         integer, intent(in) :: sign_sqrtg
             !! sign of the Boozer Jacobian: +1 or -1
         real(dp) :: dr_dAtheta
+
+        real(dp) :: average_nabla_s, psi_tor_edge
 
         if (abs(sign_sqrtg) /= 1) then
             print *, "error: sign_sqrtg must be +1 or -1."
             print *, "sign_sqrtg =", sign_sqrtg
             error stop
         end if
+        average_nabla_s = calc_average_nabla_s(flock, field)
+        psi_tor_edge = field%psi_tor_edge
         if (abs(average_nabla_s*psi_tor_edge) < machine_eps) then
             print *, "error: nabla_s * psi_tor_edge is zero."
             print *, "nabla_s =", average_nabla_s

@@ -20,7 +20,6 @@ program main
     use make_fieldline, only: make_flock_of_fieldlines
     use coefficients, only: calc_nu_star_crit, &
                             calc_finite_boundary_layer_correction, &
-                            calc_average_nabla_s, &
                             calc_gradient_scaling_factor_r_eff, &
                             calc_offset_coefficients
     use shaing_callen_mod, only: calc_lambda_LC, get_non_omnigenous_remainder
@@ -100,9 +99,8 @@ program main
         if (len_trim(flocks_dir) > 0) call write_flock(flock, this, flocks_dir)
 
         if (field%has_nabla_s) then
-            dr_dAtheta = calc_gradient_scaling_factor_r_eff( &
-                         calc_average_nabla_s(flock, field), &
-                         field%psi_tor_edge, nint(sign_sqrtg))
+            dr_dAtheta = calc_gradient_scaling_factor_r_eff(flock, field, &
+                                                            nint(sign_sqrtg))
         else
             dr_dAtheta = sign_sqrtg/field%psi_tor_edge
         end if
@@ -271,8 +269,7 @@ contains
                                        "B_max_left", "B_max_right", "delta_eta", &
                                        "delta_aspect_ratio", "radial_drift", &
                                        "integral_lambda_b_over_B_squared", &
-                                       "integral_one_over_B_squared", &
-                                       "integral_nabla_s_over_B_squared"]
+                                       "integral_one_over_B_squared"]
         integer :: i
 
         write (name, '(a,i4.4,a)') "flock_", k, ".nc"
@@ -315,8 +312,6 @@ contains
                                   f%integral_lambda_b_over_B_squared)
             call nc%write_real_1d("integral_one_over_B_squared", &
                                   f%integral_one_over_B_squared)
-            call nc%write_real_1d("integral_nabla_s_over_B_squared", &
-                                  f%integral_nabla_s_over_B_squared)
         end associate
         call nc%close()
     end subroutine write_flock
