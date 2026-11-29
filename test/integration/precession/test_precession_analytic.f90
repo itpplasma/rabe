@@ -55,10 +55,11 @@ program test_precession_analytic
     real(dp), parameter :: retol = 2e-3_dp, eta_tol = 1e-2_dp
     real(dp) :: eta_c, eta_t
     ! the asymptotic flux is valid for A_m >> 1, i.e. once the boundary layer
-    ! at eta_c is thin compared to the trapped region; next order corrections
-    ! are O(1/ln(A_m)), which sets the tolerance
-    real(dp), parameter :: A_min = 200.0_dp
-    real(dp) :: flux_tol
+    ! at eta_c is thin compared to the trapped region; found by hand: the
+    ! asymptotic decrease of the deviation starts at its positive peak, compared
+    ! from there on; the compared deviation comes closest to the tolerance at
+    ! Omega_fit
+    real(dp), parameter :: Omega_compare = 2.0e3_dp, Omega_fit = 1.14e4_dp
     ! above Omega_max the boundary layer at eta_c is not resolved by the grid
     real(dp) :: Omega_max
 
@@ -109,10 +110,9 @@ program test_precession_analytic
     end do
 
     do case = 1, n_case
-        if (A_1(case) < A_min) cycle
-        flux_tol = 0.5_dp/log(A_1(case))
-        if (not_same(flux_1(case), flux_1_analytic(case), &
-                     reltol_in=flux_tol, abstol_in=0.0_dp)) then
+        if (Omega_hat(case) < Omega_compare) cycle
+        if (not_same(flux_1_analytic(case), flux_1(case), &
+                     reltol_in=calc_flux_tol(A_1(case)), abstol_in=0.0_dp)) then
             print *, "-------------------------------------------------------------"
             print *, "test_precession_analytic failed: flux mode 1"
             print *, "Omega_hat = ", Omega_hat(case), "A_1 = ", A_1(case)
@@ -183,7 +183,7 @@ program test_precession_analytic
     end if
 
     if (should_plot) then
-        call plot_flux(plt, plt2, Omega_hat, flux_1, flux_1_analytic)
+        call plot_flux(plt, plt2, Omega_hat, A_1, flux_1, flux_1_analytic)
         call plt%save("flux_mode")
         call plt2%save("flux_mode_ratio")
 
@@ -209,9 +209,12 @@ program test_precession_analytic
 
 contains
 
-    subroutine plot_flux(plt, plt_ratio, Omega_hat, flux, flux_analytic)
+    subroutine plot_flux(plt, plt_ratio, Omega_hat, A_1, flux, flux_analytic)
         type(myplot), intent(inout) :: plt, plt_ratio
-        real(dp), dimension(:), intent(in) :: Omega_hat, flux, flux_analytic
+        real(dp), dimension(:), intent(in) :: Omega_hat, A_1, flux, flux_analytic
+        logical, dimension(size(A_1)) :: is_compared
+        real(dp), dimension(:), allocatable :: compared_A_1, compared_Omega_hat
+        real(dp), dimension(2), parameter :: ylim = [0.0_dp, 0.1_dp]
 
         call plt%initialize(xlabel="$\hat\Omega$", &
                             ylabel="flux mode 1", &
@@ -224,11 +227,52 @@ contains
         call plt_ratio%initialize(xlabel="$\hat\Omega$", &
                                   ylabel="1 - numeric / analytic", &
                                   legend=.true., &
-                                  title="flux mode 1 deviation")
+                                  title="flux mode 1 deviation", fontsize=22)
         call plt_ratio%add_plot(Omega_hat, 1.0_dp - flux/flux_analytic, &
                                 label="deviation", xscale="log", linestyle="o-", &
                                 linewidth=2)
+
+        ! tolerance of the test vs. 1/ln A_1
+        is_compared = Omega_hat >= Omega_compare
+        compared_A_1 = pack(A_1, is_compared)
+        compared_Omega_hat = pack(Omega_hat, is_compared)
+
+        call plt_ratio%add_plot(compared_Omega_hat, calc_flux_tol(compared_A_1), &
+                                label="$\propto \ln\ln A_1 / \ln A_1$", &
+                                xscale="log", linestyle="k--", linewidth=2)
+        call plt_ratio%add_plot(compared_Omega_hat, calc_inv_ln_fit(compared_A_1), &
+                                label="$\propto 1 / \ln A_1$", &
+                                xscale="log", linestyle="r:", linewidth=2)
+
+        call plt_ratio%add_plot([Omega_fit, Omega_fit], ylim, &
+                                label="fit point", xscale="log", &
+                                linestyle="-.", linewidth=1)
+        ! zoom in on the asymptotic decrease in ylim
+        call plt_ratio%add_plot([Omega_compare, Omega_compare], ylim, &
+                                label="compared from", xscale="log", &
+                                linestyle=":", linewidth=1, ylim=ylim)
     end subroutine plot_flux
+
+    !> next order corrections to the flux are O(ln ln A_1/ln A_1); the constant
+    !> fitted by hand at Omega_fit bounds the compared deviation with a 1% buffer
+    impure elemental function calc_flux_tol(A_1) result(flux_tol)
+        real(dp), intent(in) :: A_1
+        real(dp) :: flux_tol
+
+        if (A_1 <= exp(1.0_dp)) then
+            print *, "error: ln ln A_1 is not positive for A_1 = ", A_1
+            error stop
+        end if
+        flux_tol = 0.1871_dp*log(log(A_1))/log(A_1)
+    end function calc_flux_tol
+
+    !> 1/ln A_1 fitted by hand to cross the tolerance at Omega_fit
+    elemental function calc_inv_ln_fit(A_1) result(fit)
+        real(dp), intent(in) :: A_1
+        real(dp) :: fit
+
+        fit = 0.3642_dp/log(A_1)
+    end function calc_inv_ln_fit
 
     function calc_A_m(Omega_hat, l_c, m, eps_0, B_0, N_tor)
         real(dp), intent(in) :: Omega_hat, l_c, m, eps_0, B_0, N_tor
