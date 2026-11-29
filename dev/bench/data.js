@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795958458821,
+  "lastUpdate": 1795965734765,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -664,6 +664,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 25380,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "georg.grassler+bot@student.tugraz.at",
+            "name": "gg-codebot",
+            "username": "gg-codebot"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "aa05ded8b6e5317de1d2ba744b9e546969b01c3e",
+          "message": "feat: electric_rabe optionally also with the incompressible E x B drift (DKES/MONKES) (#156)\n\n* feat: electric_drift = 'dkes' weights Omega_hat like DKES/MONKES\n\nDKES and MONKES use 1/<B^2> instead of 1/B^2 in the E x B drift, so their\nprecession along an orbit scales with int B^2 dtau/<B^2>. The orbit now\nalso integrates B^2 (ninth component), saved as an extra column. The\ndefault 'exact' path is unchanged (golden electric output identical).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n(cherry picked from commit 1a40dee0c47f2f78860fcd4b76eb1b6c09b23460)\n\n* compute_flux_modes takes the electric drift; <B^2> for dkes from the flock\n\nThe app chooses the E x B drift weight: bounce time ('exact') or\nint B^2 dtau/<B^2> ('dkes'), with <B^2> from the surface averages of the\nflock instead of a separate 128x128 grid. bounce_integrals_t no longer\ncarries electric_weight, use_dkes_electric_drift is gone.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* calc_also_incompressible_exb instead of electric_drift = 'exact'|'dkes'\n\nlambda_off is always computed with the exact E x B drift. With\ncalc_also_incompressible_exb = .true. electric_rabe also writes\nlambda_off_incompressible and lambda_off_modes_incompressible with the\nincompressible E x B drift E x B/<B^2> used by DKES/MONKES.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* golden: electric_rabe also with the incompressible E x B drift\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* golden: electric_rabe record with lambda_off_incompressible from a clean build of fa45214\n\nlambda_off, lambda_off_modes and nu_star_crit are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* update: notation\n\n* B_squared_bounce_time_weighted in m*T^2\n\nint B^2 dtau over the bounce, stored like bounce_time_weighted; converted\nfrom the orbit's cm and Gauss where it is stored, so the app divides by the\nflock's <B^2> in T^2 without a unit factor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* golden: electric_rabe record from a clean build of 92de525\n\nUnchanged up to the last digit of lambda_off_modes_incompressible.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Bot <bot@nt-b070.wlcli.tugraz.at>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Bot <bot@tug-swl-228-140.tugraz.at>\nCo-authored-by: GeorgGrassler <georg.grassler@tugraz.at>",
+          "timestamp": "2026-11-29T15:09:39Z",
+          "tree_id": "1316ea88867a50dc8af6795c8f8d9d12568e0eed",
+          "url": "https://github.com/itpplasma/rabe/commit/aa05ded8b6e5317de1d2ba744b9e546969b01c3e"
+        },
+        "date": 1795965733845,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 0.9939,
+            "unit": "ratio",
+            "extra": "current: 30770 ms, baseline: 30960 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 30770,
             "unit": "ms"
           }
         ]
