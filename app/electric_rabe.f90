@@ -25,10 +25,11 @@ program electric_rabe
 
     use read_file, only: read_namelist
     use read_file, only: field_file, &
+                         field_type, &
+                         n_rho, n_theta, n_zeta, &
                          M_pol, &
                          N_tor, &
                          s_tor, &
-                         sign_sqrtg, &
                          max_n_fieldlines
     use read_precession, only: read_precession_namelist
     use read_precession, only: Omega_hat, &
@@ -96,7 +97,16 @@ program electric_rabe
     n_nu = size(nu_star)
     allocate (lambda_off(n_nu, n_Omega_hat))
 
-    call field%init_from_vmec(field_file, grid_refinement=6)
+    select case (trim(field_type))
+    case ('vmec_nc')
+        call field%init_from_vmec(field_file, grid_refinement=6)
+    case ('booz_xform')
+        call field%init_from_boozmn(field_file, n_rho, n_theta, n_zeta)
+    case ('chartmap')
+        call field%init_from_chartmap(field_file)
+    case default
+        error stop "electric_rabe: unknown field_type"
+    end select
     do this = 1, n_stor
         call field%fix_to_surface(s_tor(this))
         call field%get_iota(s_tor(this), iota)
@@ -175,8 +185,8 @@ program electric_rabe
 
             end do
         end do
-        lambda_off = lambda_off*0.75_dp/covariant_factor*sign_sqrtg/average%nabla_s
- lambda_off_modes = lambda_off_modes*0.75_dp/covariant_factor*sign_sqrtg/average%nabla_s
+        lambda_off = lambda_off*0.75_dp/covariant_factor/average%nabla_s
+ lambda_off_modes = lambda_off_modes*0.75_dp/covariant_factor/average%nabla_s
 
         deallocate (fieldlines_precession)
         deallocate (is_complete)
@@ -282,8 +292,7 @@ contains
             call allocate_modes(g_off_modes, max_mode)
         end if
 
-        prefactor_A = 2.0_dp*sqrt(covariant_factor*flock%eta_b* &
-                                  flock%I_ref/l_c)
+        prefactor_A = 2.0_dp*sqrt(flock%eta_b*flock%I_ref/l_c)
         g_off_modes%sin_coeffs = prefactor_A*modes%delta_aspect_ratio%cos_coeffs* &
                                  S_A(flock%iota_p*modes%delta_aspect_ratio%mode_numbers)
         g_off_modes%sin_coeffs = g_off_modes%sin_coeffs + &
