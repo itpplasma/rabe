@@ -53,7 +53,7 @@ contains
                               radial_spline_order, &
                               angular_spline_order, &
                               grid_refinement, &
-                              skip_B_r)
+                              skip_B_r_covariant)
         use boozer_coordinates_mod, only: use_B_r
         use boozer_sub, only: get_boozer_coordinates
         class(boozer_field_t), intent(inout) :: self
@@ -62,12 +62,12 @@ contains
         integer, intent(in), optional :: radial_spline_order
         integer, intent(in), optional :: angular_spline_order
         integer, intent(in), optional :: grid_refinement
-        logical, intent(in), optional :: skip_B_r
-            !! no B_r and no |grad s|; false if absent
+        logical, intent(in), optional :: skip_B_r_covariant
+            !! no radial, covariant component of B and no |grad s| (default: false)
 
         call assert_no_active_field("init_from_vmec")
         use_B_r = .true.
-        if (present(skip_B_r)) use_B_r = .not. skip_B_r
+        if (present(skip_B_r_covariant)) use_B_r = .not. skip_B_r_covariant
         call get_boozer_coordinates(vmec_file, &
                                     radial_spline_order, &
                                     angular_spline_order, &

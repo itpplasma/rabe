@@ -82,7 +82,7 @@ contains
         end if
     end function calc_finite_boundary_layer_correction
 
-    !> Surface average <|grad s|>, only for fields with has_nabla_s (VMEC input).
+    !> Surface average <|grad s|>, only for fields with has_nabla_s.
     function calc_average_nabla_s(flock, field) result(average_nabla_s)
         use integrate_substituted, only: integrate_1d_substituted
         use surface_average_mod, only: surface_average_t, calc_surface_averages
@@ -134,7 +134,7 @@ contains
         result(dr_dAtheta)
         type(flock_of_fieldlines_t), intent(in) :: flock
         type(boozer_field_t), intent(in) :: field
-            !! with has_nabla_s (VMEC input)
+            !! with has_nabla_s=.true.
         integer, intent(in) :: sign_sqrtg
             !! sign of the Boozer Jacobian: +1 or -1
         real(dp) :: dr_dAtheta

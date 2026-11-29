@@ -102,6 +102,8 @@ program main
             dr_dAtheta = calc_gradient_scaling_factor_r_eff(flock, field, &
                                                             nint(sign_sqrtg))
         else
+            ! used radial label is normalized toroidal flux s, so
+            ! ds/dAtheta = sign_sqrtg*ds/dpsi_tor = sign_sqrtg/field%psi_tor_edge
             dr_dAtheta = sign_sqrtg/field%psi_tor_edge
         end if
         R = field%R
