@@ -176,8 +176,9 @@ contains
 
     end subroutine assemble_bounce_integrals
 
-    !> electric_drift_weighted: Omega_hat times the bounce time weight of the E x B
-    !! drift on the eta grid, e.g. Omega_hat*avg_bounce_time_weighted
+    !> Calculate radial flux (modes) of trapped particle region in presence of
+    !! bounce averaged poloidal drift due to magnetic (bonuce_integrals) and
+    !! electric drift.
     subroutine compute_flux_modes(bounce_integrals, l_c, electric_drift_weighted, &
                                   flux_modes)
         use splines_instance, only: initialize_splines
@@ -188,6 +189,7 @@ contains
         type(bounce_integrals_t), intent(in) :: bounce_integrals
         real(dp), intent(in) :: l_c
         real(dp), dimension(:), intent(in) :: electric_drift_weighted
+        !! give on same eta grid as bounce_integrals%eta
         real(dp), dimension(:), allocatable, intent(out) :: flux_modes
 
         real(dp), dimension(:), allocatable :: poloidal_drift_weighted

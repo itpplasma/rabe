@@ -3,7 +3,6 @@ module orbit
 
     implicit none
 
-    !> orbit state: s, theta, phi, p, lambda, I, tau, radial excursion, int B^2 dtau
     integer, parameter :: n_orbit = 9
 
 contains
@@ -46,6 +45,10 @@ contains
         !  z(4) = p                     - momentum  module normalized to
         !                                 thermal momentum and sqrt(2);
         !  z(5) = alambd                - cosine of the pitch-angle
+        !  z(6) = I
+        !  z(7) = tau
+        !  z(8) = radial excursion
+        !  z(9) = int B^2 dtau
         !
         !  Input parameters:
         !            formal:  tau    -   dimensionless time: tau=sqrt(2*T/m)*t

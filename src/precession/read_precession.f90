@@ -8,7 +8,6 @@ module read_precession
     real(dp), dimension(:), allocatable, public, protected :: Omega_hat
     real(dp), dimension(:), allocatable, public, protected :: nu_star
     integer, public, protected :: n_eta ! eta grid points of the bounce integrals
-    ! also lambda_off with the incompressible E x B drift E x B/<B^2> (DKES/MONKES)
     logical, public, protected :: calc_also_incompressible_exb
 
     namelist /precession_config/ &
@@ -95,7 +94,6 @@ contains
         allocate (Omega_hat(n_Omega_hat))
         Omega_hat = Omega_hat_temp
         deallocate (Omega_hat_temp)
-
 
         close (unit)
     end subroutine read_precession_namelist
