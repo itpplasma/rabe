@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795965734765,
+  "lastUpdate": 1795969662825,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -699,6 +699,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 30770,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "georg.grassler+bot@student.tugraz.at",
+            "name": "gg-codebot",
+            "username": "gg-codebot"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "a35614eea2126f8c6173469b87d45ae2f59be902",
+          "message": "feat: electric_rabe takes and writes the collisionality grid as l_c (#159)\n\n* feat: electric_rabe takes and writes the collisionality grid as l_c\n\nThe result depends on the collisionality only through the collision length\nl_c = pi*R/(2*nu_star). nu_star needs a reference major radius R, which is a\nconvention (here VMEC Rmajor_p, while NEO-2 and DKES use the Boozer\nrmnc(0,0) of the innermost surface). With l_c the output is independent of it.\n\n- precession_config: either nu_star (as before, converted with the code's R)\n  or l_c [m]; giving both or none is an error\n- output: l_c(collisionality) and l_c_crit [m] in addition to nu_star,\n  nu_star_crit and R; for nu_star input lambda_off is bit-identical\n- golden test electric_l_c: the electric case with l_c input, compared to the\n  electric golden record\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* electric_rabe: l_c long_names within the line limit\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* l_c is the computed grid; nu_star and l_c_crit are converted for the output\n\nget_collision_lengths(R) returns the l_c input or converts the nu_star input;\nget_collision_length and get_collisionality convert between the two\nconventions (pi*R/(2*x)). The app keeps one l_c array instead of l_c_grid,\nnu_star_grid and the l_c_input alias. The round trip is checked in\ntest_read_namelist instead of the electric_l_c golden run.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* golden: electric_rabe record with l_c and l_c_crit from a clean build of 319da5d\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* get_l_c_grid, nu_star_to_l_c, l_c_to_nu_star; id_l_c and n_l_c\n\nl_c is the mean free path; the functions say which direction they convert,\nthe collisionality index follows the l_c grid.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* golden: electric_rabe record from a clean build of 32c5c76\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* update: notation\n\n* golden: electric_rabe record from a clean build of d6e562e\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: bot <bot@tugraz.at>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Bot <bot@tug-swl-228-140.tugraz.at>\nCo-authored-by: GeorgGrassler <georg.grassler@tugraz.at>",
+          "timestamp": "2026-11-29T16:15:30Z",
+          "tree_id": "2ec7411c3d484284661970967fc5edaabb7da12e",
+          "url": "https://github.com/itpplasma/rabe/commit/a35614eea2126f8c6173469b87d45ae2f59be902"
+        },
+        "date": 1795969661989,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 0.998,
+            "unit": "ratio",
+            "extra": "current: 30470 ms, baseline: 30530 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 30470,
             "unit": "ms"
           }
         ]
