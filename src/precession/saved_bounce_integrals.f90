@@ -67,7 +67,7 @@ contains
                 grid%I_j(i_grid), &
                 grid%radial_drift_weighted(i_grid), &
                 grid%poloidal_drift_weighted(i_grid), &
-                grid%B_squared_weighted(i_grid)
+                grid%B_squared_bounce_time_weighted(i_grid)
         end do
         close (file_unit)
     end subroutine append_bounce_integrals
@@ -120,7 +120,7 @@ contains
             fieldlines(id)%grid%I_j(n_lines) = values(4)
             fieldlines(id)%grid%radial_drift_weighted(n_lines) = values(5)
             fieldlines(id)%grid%poloidal_drift_weighted(n_lines) = values(6)
-            fieldlines(id)%grid%B_squared_weighted(n_lines) = values(7)
+            fieldlines(id)%grid%B_squared_bounce_time_weighted(n_lines) = values(7)
         end do
         if (id > 0) is_complete(id) = n_lines == fieldlines(id)%grid%n
         close (file_unit)
@@ -150,7 +150,7 @@ contains
         write (lines(11), '(A, ES26.17E3)') "# eta_t =", header%eta_t
         lines(12) = "# columns: fieldline  t  eta  bounce_time_weighted  I_j" &
                     //"  radial_drift_weighted  poloidal_drift_weighted" &
-                    //"  B_squared_weighted"
+                    //"  B_squared_bounce_time_weighted"
     end function header_lines
 
 end module saved_bounce_integrals

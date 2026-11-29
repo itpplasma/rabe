@@ -36,7 +36,7 @@ program test_saved_bounce_integrals
     grid%I_j = test_value
     grid%radial_drift_weighted = test_value
     grid%poloidal_drift_weighted = test_value
-    grid%B_squared_weighted = test_value
+    grid%B_squared_bounce_time_weighted = test_value
     fieldlines%grid = grid
 
     header = bounce_integrals_header_t(git_hash=git_hash, &

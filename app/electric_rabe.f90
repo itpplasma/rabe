@@ -77,7 +77,6 @@ program electric_rabe
     integer :: id_nu
     real(dp) :: l_c
     real(dp), dimension(:), allocatable :: electric_drift_weighted
-    real(dp), parameter :: gauss2tesla = 1e-4_dp
     real(dp), dimension(:, :), allocatable :: lambda_off
     real(dp), dimension(:, :, :), allocatable :: lambda_off_modes
     real(dp), dimension(:, :), allocatable :: lambda_off_incompressible
@@ -194,9 +193,9 @@ program electric_rabe
                 ! so (E x B/<B^2>)_bounce * tau = Omega_hat/<B^2> * (B^2)_bounce * tau
                 if (calc_also_incompressible_exb) then
                     electric_drift_weighted = Omega_hat(idx_Omega)/ &
-                                              average%B_squared * &
-                                              bounce_integrals%avg_B_squared_weighted* &
-                                              gauss2tesla**2.0_dp
+                                              average%B_squared* &
+                                              bounce_integrals% &
+                                              avg_B_squared_bounce_time_weighted
                     call compute_flux_modes(bounce_integrals, l_c, &
                                             electric_drift_weighted, flux_mode)
                     lambda_off_modes_incompressible(:, id_nu, idx_Omega) = &

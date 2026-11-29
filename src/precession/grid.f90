@@ -17,7 +17,7 @@ module grid_mod
         real(dp), dimension(:), allocatable :: radial_drift_weighted
         real(dp), dimension(:), allocatable :: poloidal_drift
         real(dp), dimension(:), allocatable :: poloidal_drift_weighted
-        real(dp), dimension(:), allocatable :: B_squared_weighted
+        real(dp), dimension(:), allocatable :: B_squared_bounce_time_weighted
         type(SplineData1D) :: I_j_spline
         type(SplineData1D) :: bounce_time_weighted_spline
         type(SplineData1D) :: radial_drift_weighted_spline
@@ -104,7 +104,9 @@ contains
         if (allocated(grid%poloidal_drift_weighted)) then
             deallocate (grid%poloidal_drift_weighted)
         end if
-        if (allocated(grid%B_squared_weighted)) deallocate (grid%B_squared_weighted)
+        if (allocated(grid%B_squared_bounce_time_weighted)) then
+            deallocate (grid%B_squared_bounce_time_weighted)
+        end if
 
         allocate (grid%bounce_time_weighted(n))
         allocate (grid%normalized_bounce_time(n))
@@ -113,7 +115,7 @@ contains
         allocate (grid%radial_drift_weighted(n))
         allocate (grid%poloidal_drift(n))
         allocate (grid%poloidal_drift_weighted(n))
-        allocate (grid%B_squared_weighted(n))
+        allocate (grid%B_squared_bounce_time_weighted(n))
 
         grid%bounce_time_weighted = ieee_value(1.0_dp, ieee_quiet_nan)
         grid%normalized_bounce_time = ieee_value(1.0_dp, ieee_quiet_nan)
@@ -122,7 +124,7 @@ contains
         grid%radial_drift_weighted = ieee_value(1.0_dp, ieee_quiet_nan)
         grid%poloidal_drift = ieee_value(1.0_dp, ieee_quiet_nan)
         grid%poloidal_drift_weighted = ieee_value(1.0_dp, ieee_quiet_nan)
-        grid%B_squared_weighted = ieee_value(1.0_dp, ieee_quiet_nan)
+        grid%B_squared_bounce_time_weighted = ieee_value(1.0_dp, ieee_quiet_nan)
 
         if (any(ieee_is_nan(grid%eta))) then
             print *, "Error: NaN values found in eta grid."
@@ -210,7 +212,7 @@ contains
                 grid%radial_drift_weighted(idx) = 0.0_dp
                 grid%poloidal_drift(idx) = ieee_value(1.0_dp, ieee_quiet_nan)
                 grid%poloidal_drift_weighted(idx) = 0.0_dp
-                grid%B_squared_weighted(idx) = 0.0_dp
+                grid%B_squared_bounce_time_weighted(idx) = 0.0_dp
                 cycle
             end if
 
@@ -249,8 +251,9 @@ contains
             grid%radial_drift_weighted(idx) = t_weight*grid%normalized_radial_drift(idx)
             grid%poloidal_drift(idx) = (z_end(2) - z_start(2))/lamor_radius
             grid%poloidal_drift_weighted(idx) = t_weight*grid%poloidal_drift(idx)
-            ! same units as the bounce time; divide by <B^2> from magfie
-            grid%B_squared_weighted(idx) = t_weight*z_end(9)*cm2m
+            ! int B^2 dtau in m*T^2 (orbit in cm and Gauss)
+            grid%B_squared_bounce_time_weighted(idx) = &
+                t_weight*z_end(9)*cm2m*gauss2tesla**2
 
             print *, "idx:", idx, "out of", grid%n
         end do
