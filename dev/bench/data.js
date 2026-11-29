@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795969662825,
+  "lastUpdate": 1795974704237,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -734,6 +734,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 30470,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "georg.grassler+bot@student.tugraz.at",
+            "name": "gg-codebot",
+            "username": "gg-codebot"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "5284653cc7cdc1ca47d3d0fb745b613a7d3c6fb9",
+          "message": "feat: electric_rabe writes upper limits of the precession frequency (#160)\n\n* feat: electric_rabe writes upper limits of the precession frequency\n\nOmega_hat d(g_off)/d(xi_0) is neglected against g_off during one bounce. With\nthe rms mode number of g_off over the field line label,\nm_rms = sqrt(sum m^2 P_m/sum P_m) = ||dg_off/dxi_0||/||g_off||, and the bounce\ntime tau_b v next to the trapped-passing boundary from the bounce integrals, the\nlabel drifts by less than 1/m_rms per bounce for Omega_hat < 1/(tau_b v m_rms),\nconverted to the poloidal convention of the input by |M iota - N|/nfp.\n\nNew outputs: g_off_m_rms and Omega_hat_limits per collisionality,\nOmega_hat_lowest_limit (valid for all collisionalities of the file).\nget_boundary_bounce_length is shared with get_max_valid_l_c.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* feat: electric_rabe writes the g_off modes without precession\n\ng_off_modes(collisionality, label_mode): sine coefficients of g_off over the\nfield line label, so that g_off_m_rms and the precession limits can be checked\nfrom the output.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* electric_rabe: precession limit within the line limit\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* get_boundary_bounce_time and get_max_valid_Omega_hat\n\nNamed like bounce_time_weighted and get_max_valid_l_c.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* golden: electric_rabe record with the precession limits from a clean build of 0b28775\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* test_rms_mode_number uses not_same\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* test_rms_mode_number: only the single mode cases\n\nThe two-mode case restated the formula.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* update: notatoin\n\n* fix: get_boundary_bounce_time typo, line length\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: bot <bot@tugraz.at>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Bot <bot@tug-swl-228-140.tugraz.at>\nCo-authored-by: GeorgGrassler <georg.grassler@tugraz.at>",
+          "timestamp": "2026-11-29T17:40:45Z",
+          "tree_id": "fbd5697d6e87cca3d40eef1db78f6913a1a9913a",
+          "url": "https://github.com/itpplasma/rabe/commit/5284653cc7cdc1ca47d3d0fb745b613a7d3c6fb9"
+        },
+        "date": 1795974703487,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 1.0037,
+            "unit": "ratio",
+            "extra": "current: 16149 ms, baseline: 16090 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 16149,
             "unit": "ms"
           }
         ]
