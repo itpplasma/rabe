@@ -94,7 +94,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p>11.5% of total for derived types.</p>Including implementation: 188 statements, 22.1% of total for derived types.">21 statements</a>
+                 title="<p>12.3% of total for derived types.</p>Including implementation: 190 statements, 22.5% of total for derived types.">22 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -139,9 +139,10 @@
             <a class="list-group-item" href="../type/boozer_field_t.html#variable-initialized~3">initialized</a>
             <a class="list-group-item" href="../type/boozer_field_t.html#variable-fixed_to_surface">fixed_to_surface</a>
             <a class="list-group-item" href="../type/boozer_field_t.html#variable-fixed_stor">fixed_stor</a>
-            <a class="list-group-item" href="../type/boozer_field_t.html#variable-nfp~16">nfp</a>
+            <a class="list-group-item" href="../type/boozer_field_t.html#variable-nfp~17">nfp</a>
             <a class="list-group-item" href="../type/boozer_field_t.html#variable-psi_tor_edge~2">psi_tor_edge</a>
             <a class="list-group-item" href="../type/boozer_field_t.html#variable-r~7">R</a>
+            <a class="list-group-item" href="../type/boozer_field_t.html#variable-has_nabla_s">has_nabla_s</a>
         </div>
       </div>
     </div>
@@ -178,7 +179,7 @@
             <a class="list-group-item" href="../type/boozer_field_t.html#boundprocedure-compute_b_sqrtg_db_dx~3">compute_B_sqrtg_dB_dx</a>
             <a class="list-group-item" href="../type/boozer_field_t.html#boundprocedure-compute_b_and_db_dx~3">compute_B_and_dB_dx</a>
             <a class="list-group-item" href="../type/boozer_field_t.html#boundprocedure-compute_b_mod~3">compute_B_mod</a>
-            <a class="list-group-item" href="../type/boozer_field_t.html#boundprocedure-compute_nabla_s~3">compute_nabla_s</a>
+            <a class="list-group-item" href="../type/boozer_field_t.html#boundprocedure-compute_nabla_s">compute_nabla_s</a>
             <a class="list-group-item" href="../type/boozer_field_t.html#boundprocedure-rel_accuracy_b~5">rel_accuracy_B</a>
         </div>
       </div>
@@ -370,7 +371,7 @@ said component(s).
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nfp~16"></span>
+              <span class="anchor" id="variable-nfp~17"></span>
               real(kind=dp),
             </td>
               <td>public</td>
@@ -419,6 +420,23 @@ said component(s).
                 
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-has_nabla_s"></span>
+              logical,
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>has_nabla_s</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -442,7 +460,7 @@ said component(s).
       <ul class="list-group">
           <li class="list-group-item">
                     <h3>
-    private  subroutine init_from_vmec(self, vmec_file, radial_spline_order, angular_spline_order, grid_refinement, use_B_r_covariant)  
+    private  subroutine init_from_vmec(self, vmec_file, radial_spline_order, angular_spline_order, grid_refinement, skip_B_r_covariant)  
 </h3>
 
   <p>Load Boozer-coordinate splines from a VMEC wout netCDF file.</p>
@@ -545,9 +563,9 @@ angular_spline_order=5, grid_refinement=6.</p>
               
             </td>
             <td>::</td>
-            <td><strong>use_B_r_covariant</strong></td>
+            <td><strong>skip_B_r_covariant</strong></td>
             <td>
-                
+                <p>no radial, covariant component of B and no |grad s| (default: false)</p>
             </td>
         </tr>
     </tbody>
@@ -1480,7 +1498,7 @@ n_zeta is per field period; omitted sizes keep the libneo defaults.</p>
           <div class="row">
               <div class="card mt-3">
     <div class="card-header codesum">
-      <span class="anchor" id="boundprocedure-compute_nabla_s~3"></span>
+      <span class="anchor" id="boundprocedure-compute_nabla_s"></span>
       <h3>
           procedure, public ::
   <strong>compute_nabla_s</strong>
@@ -1493,7 +1511,7 @@ n_zeta is per field period; omitted sizes keep the libneo defaults.</p>
     private  subroutine compute_nabla_s(self, theta, phi, nabla_s)  
 </h3>
 
-  
+  <p>Only for fields with has_nabla_s (VMEC input).</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1654,7 +1672,7 @@ n_zeta is per field period; omitted sizes keep the libneo defaults.</p>
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-28T20:58:29.050328+0000             </p>
+ on 2026-11-29T13:18:23.328144+0000             </p>
           </div>
         </div>
         <br>
