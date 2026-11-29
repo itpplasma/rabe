@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795899694568,
+  "lastUpdate": 1795958458821,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -629,6 +629,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 31000,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "georg.grassler+bot@student.tugraz.at",
+            "name": "gg-codebot",
+            "username": "gg-codebot"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "54fd18b0c7dc3bd838c13ac39253c24ca178f1df",
+          "message": "use: normalized flux as surface label if nabla_s is not available (#157)\n\n* fix: NaN |grad s| for boozmn and chartmap input instead of an undefined value\n\nlibneo builds no metric on these routes and leaves sqrt_g_ss unassigned.\nrabe.x stops with a clear message; electric_rabe writes lambda_off per s\nwhen <|grad s|> is unknown and records the label in the output.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n(cherry picked from commit 1ec7f6090ed1c8215d8534803ba335cd2b9b9436)\n\n* fix: rabe gives coefficients per s when the field has no |grad s|\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n(cherry picked from commit 3e310717257c18fab1aec962179ec57b6446ae12)\n\n* radial_label in rabe_config instead of detecting a missing |grad s|\n\n'r' (default) needs <|grad s|> and stops if it is NaN or zero; 's' gives\nthe coefficients per s, as needed for boozmn and chartmap input.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* adjust: label logic\n\n* |grad s| only for fields that have it; radial label chosen automatically\n\ncompute_nabla_s is no longer part of field_t; boozer_field_t keeps it for\nVMEC input (has_nabla_s). <|grad s|> moves from the generic fieldline\nintegrals to calc_average_nabla_s in coefficients. radial_label is removed\nfrom rabe_config: coefficients are per effective radius r when the field\nhas |grad s|, otherwise per s; rabe.nc and electric_rabe.nc state which in\nthe global attribute radial_label.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* fix: split radial_label strings to respect the line length limit\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* r_eff factor from flock and field; skip_B_r instead of use_B_r_covariant\n\ncalc_gradient_scaling_factor_r_eff(flock, field, sign_sqrtg) computes\n<|grad s|> itself, so it stays a FlockOfFieldlines method in Python.\nwrite_flock no longer writes the removed integral_nabla_s_over_B_squared.\n\ninit_from_vmec takes skip_B_r (false if absent) instead of\nuse_B_r_covariant: f90wrap passes an absent optional logical as false,\nso Python ran without B_r and got |grad s| = 0. has_nabla_s follows\nuse_B_r, since libneo only builds sqrt(g^ss) with B_r.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* update: notation\n\n---------\n\nCo-authored-by: Bot <bot@nt-b070.wlcli.tugraz.at>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Bot <bot@Testers-MacBook-Pro.local>\nCo-authored-by: GeorgGrassler <100583655+GeorgGrassler@users.noreply.github.com>\nCo-authored-by: GeorgGrassler <georg.grassler@tugraz.at>",
+          "timestamp": "2026-11-29T13:09:03Z",
+          "tree_id": "da690d31d8764c5c38c0e1a6e1a69cd890629c46",
+          "url": "https://github.com/itpplasma/rabe/commit/54fd18b0c7dc3bd838c13ac39253c24ca178f1df"
+        },
+        "date": 1795958457646,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 0.9976,
+            "unit": "ratio",
+            "extra": "current: 25380 ms, baseline: 25440 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 25380,
             "unit": "ms"
           }
         ]
