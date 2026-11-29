@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795974704237,
+  "lastUpdate": 1795981139741,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -769,6 +769,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 16149,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "georg.grassler@tugraz.at",
+            "name": "GeorgGrassler",
+            "username": "GeorgGrassler"
+          },
+          "committer": {
+            "email": "georg.grassler@tugraz.at",
+            "name": "GeorgGrassler",
+            "username": "GeorgGrassler"
+          },
+          "distinct": true,
+          "id": "cd6ecea019df39aa3ac767847af5d5c4b5baab49",
+          "message": "fix: tolerances precession test\n\nThe actual error decrease is O(ln(ln(A_1))/ln(A_1)), as verified by the\nplotting comparison. Tollerances (proportionality constant fitted) are\ncalculated from A_1 directly.",
+          "timestamp": "2026-11-29T20:35:05+01:00",
+          "tree_id": "9d6468192f78df292807e4d21fa05acd24914050",
+          "url": "https://github.com/itpplasma/rabe/commit/cd6ecea019df39aa3ac767847af5d5c4b5baab49"
+        },
+        "date": 1795981138825,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 0.9971,
+            "unit": "ratio",
+            "extra": "current: 30880 ms, baseline: 30970 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 30880,
             "unit": "ms"
           }
         ]
