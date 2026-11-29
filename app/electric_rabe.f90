@@ -8,7 +8,6 @@ program electric_rabe
     use precession, only: make_fieldlines_for_precession
     use precession, only: assemble_bounce_integrals
     use precession, only: compute_flux_modes
-    use precession, only: use_dkes_electric_drift
     use grid_mod, only: fieldline_for_precession_t
     use grid_mod, only: compute_bounce_integrals
     use saved_bounce_integrals, only: bounce_integrals_header_t
@@ -77,6 +76,8 @@ program electric_rabe
     integer :: n_nu
     integer :: id_nu
     real(dp) :: l_c
+    real(dp), dimension(:), allocatable :: electric_weight
+    real(dp), parameter :: gauss2tesla = 1e-4_dp
     real(dp), dimension(:, :), allocatable :: lambda_off
     real(dp), dimension(:, :, :), allocatable :: lambda_off_modes
 
@@ -164,8 +165,13 @@ program electric_rabe
             end if
         end do
         call assemble_bounce_integrals(fieldlines_precession, bounce_integrals)
+        ! E x B drift with 1/B^2 or, like DKES/MONKES, with 1/<B^2>;
+        ! int B^2 dtau is in Gauss^2 (orbit units), <B^2> in Tesla^2
         if (trim(electric_drift) == 'dkes') then
-            call use_dkes_electric_drift(bounce_integrals, s_tor(this))
+            electric_weight = bounce_integrals%avg_B_squared_weighted* &
+                              gauss2tesla**2/average%B_squared
+        else
+            electric_weight = bounce_integrals%avg_bounce_time_weighted
         end if
         print *, "E x B drift: ", trim(electric_drift)
         n_modes = bounce_integrals%n_modes
@@ -176,8 +182,8 @@ program electric_rabe
             print *, "idx_Omega: ", idx_Omega, " / ", n_Omega_hat
             do id_nu = 1, n_nu
                 l_c = pi*R/(2.0_dp*nu_star(id_nu))
-                call compute_flux_modes(bounce_integrals, l_c, Omega_hat(idx_Omega), &
-                                        flux_mode)
+                call compute_flux_modes(bounce_integrals, l_c, &
+                                        Omega_hat(idx_Omega)*electric_weight, flux_mode)
                 call get_g_modes_from_fieldlines(flock, l_c, g_off_modes, &
                                                  covariant_factor)
         lambda_off_modes(:, id_nu, idx_Omega) = pi*g_off_modes%sin_coeffs*flux_mode/average%normalization
