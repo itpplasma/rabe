@@ -15,7 +15,7 @@ program test_precession_analytic
 
     implicit none
 
-    real(dp), parameter :: M_pol = 0.0_dp, N_tor = 2.0_dp
+    real(dp), parameter :: M_pol = 1.0_dp, N_tor = 2.0_dp
     real(dp), parameter :: B_0 = 1.7_dp, eps_0 = -0.0125_dp, &
                            eps_1 = -0.0005_dp
     type(anti_sigma_field_t) :: field_2D
