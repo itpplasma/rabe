@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795981139741,
+  "lastUpdate": 1796387274549,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -804,6 +804,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 30880,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "georg.grassler@tugraz.at",
+            "name": "GeorgGrassler",
+            "username": "GeorgGrassler"
+          },
+          "committer": {
+            "email": "georg.grassler@tugraz.at",
+            "name": "GeorgGrassler",
+            "username": "GeorgGrassler"
+          },
+          "distinct": true,
+          "id": "4cca9e2a247ff75e169f50a92a25df69dbc04283",
+          "message": "update: test M=1 case",
+          "timestamp": "2026-12-04T13:23:52+01:00",
+          "tree_id": "0c2227afbae7aa829ce755e3671e8b15074f548d",
+          "url": "https://github.com/itpplasma/rabe/commit/4cca9e2a247ff75e169f50a92a25df69dbc04283"
+        },
+        "date": 1796387273497,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 1.0168,
+            "unit": "ratio",
+            "extra": "current: 25370 ms, baseline: 24950 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 25370,
             "unit": "ms"
           }
         ]
