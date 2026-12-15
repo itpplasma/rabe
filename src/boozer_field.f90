@@ -27,7 +27,6 @@ module boozer_field
         real(dp) :: nfp
         real(dp) :: psi_tor_edge
         real(dp) :: R
-        logical :: has_nabla_s
     contains
         procedure :: init_from_vmec
         procedure :: init_from_boozmn
