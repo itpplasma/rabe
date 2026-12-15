@@ -19,7 +19,7 @@ add_test(TestGlobalMaximum test_find_global_maximum.x)
 set_tests_properties(TestGlobalMaximum PROPERTIES LABELS "quick")
 
 add_executable(test_find_turning_points.x test_find_turning_points.f90)
-target_link_libraries(test_find_turning_points.x rabe_lib helpers_lib)
+target_link_libraries(test_find_turning_points.x rabe_lib helpers_lib myplot_lib)
 add_test(TestFindTurningPoints test_find_turning_points.x)
 set_tests_properties(TestFindTurningPoints PROPERTIES LABELS "quick")
 
