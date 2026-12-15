@@ -301,32 +301,16 @@ The bounce integrals are saved in `saved_bounce_integrals.dat` and reused
 by the next run in the same directory, so a scan over `Omega_hat` or
 `nu_star` costs little. A run whose field, `&rabe_config` or `n_eta` does not
 match the saved file stops with an error. Delete the file after changing
-them.
-
-Results go to `electric_rabe.nc`:
-
-| Variable | Dimensions | Description |
-| --- | --- | --- |
-| `lambda_off` | precession_frequency, collisionality | off-set $\lambda_\mathrm{off}$ of Eq. 2 [1] |
-| `lambda_off_modes` | + label_mode | contribution of each mode in the field line label |
-| `lambda_off_incompressible` | precession_frequency, collisionality | same with $\mathbf{E}\times\mathbf{B}/\langle B^2\rangle$ |
-| `nu_star`, `l_c` | collisionality | collisionality and mean free path [m] |
-| `Omega_hat` | precession_frequency | input precession frequencies [1/m] |
-| `nu_star_crit`, `l_c_crit` | surface | validity limit of the asymptotic model, as in `rabe.nc` |
-| `Omega_hat_limits` | collisionality | largest valid `Omega_hat` per collisionality [1/m] |
-| `Omega_hat_lowest_limit` | surface | smallest of `Omega_hat_limits` |
-| `R` | | major radius [m] |
+them. Results go to `electric_rabe.nc` (see their meta info for explanation of
+individual quantities).
 
 The model holds for `nu_star >= nu_star_crit` and `Omega_hat` below
 `Omega_hat_limits`. Above that limit the field line label drifts by more
 than the scale of the off-set pattern during one bounce in the boundary
-layer, and `lambda_off` is outside the model. The global attribute `radial_label` states whether the coefficients
-are per gradient of the effective radius or of $s_\mathrm{tor}$.
-
-For the example above, `nu_star_crit` is $3.2\times10^{-7}$, so
-`nu_star = 1e-3` is valid. `lambda_off` is $1.25\times10^{-3}$ at
-`Omega_hat = 0` and $2.19\times10^{-4}$ at `Omega_hat = 1e-3`, below the
-limit $1.34\times10^{-3}$ m$^{-1}$.
+layer, and `lambda_off` is outside the model. Coefficients are given
+per gradient of some radial coordinate which is specified in the global
+attribute `radial_label` which can be different from the surface
+label $s_\mathrm{tor}$.
 
 ## Adjoint Gradients
 
