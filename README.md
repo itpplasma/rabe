@@ -259,6 +259,75 @@ The `remainder` is a proxy of how much $\lambda_{bB}^\mathrm{LC}$ differs
 from the actual $\lambda_{bB}^\mathrm{SC}$, but it does not include the
 effect of bootstrap resonances and is not yet fully validated.
 
+## Radial electric field: `electric_rabe`
+
+A radial electric field makes trapped particles precess in the field line
+label. This reduces the off-set $\lambda_\mathrm{off}$ of Eq. 2.
+`electric_rabe` computes $\lambda_\mathrm{off}$ for given collisionalities and
+precession frequencies on one flux surface.
+
+It reads `rabe.in` with the `&rabe_config` group above (`s_tor` holds exactly
+one surface) and a second group:
+
+```fortran
+&precession_config
+    Omega_hat = 0.0, 1.0e-3,      ! precession frequencies [1/m]
+    nu_star = 1.0e-3,             ! collisionalities, OR
+!   l_c = 2.0e4,                  ! mean free paths [m], l_c = pi*R/(2*nu_star)
+    n_eta = 200,                  ! eta grid points of the bounce integrals
+    calc_also_incompressible_exb = .false.
+/
+```
+
+`Omega_hat` is the poloidal precession frequency of the field line label
+divided by the particle speed $v$. `Omega_hat = 0` gives the off-set without
+precession. Give either `nu_star` or `l_c`. A run with both stops. With
+`calc_also_incompressible_exb = .true.` the off-set is also computed with
+the incompressible drift $\mathbf{E}\times\mathbf{B}/\langle B^2\rangle$ that
+DKES and MONKES use.
+
+Run it like `rabe.x`. From the repository root, after `make CONFIG=Release`,
+with the input of the golden test (its `field_file` is the linked QH
+equilibrium):
+
+```bash
+mkdir run_electric && cd run_electric
+cp ../test/golden/electric/input/rabe.in .
+ln -s ../test/integration/vmec/input/wout_LandremanPaul2021_QH_reactorScale_lowres_reference.nc .
+../build/electric_rabe
+```
+
+The bounce integrals are saved in `saved_bounce_integrals.dat` and reused
+by the next run in the same directory, so a scan over `Omega_hat` or
+`nu_star` costs little. A run whose field, `&rabe_config` or `n_eta` does not
+match the saved file stops with an error. Delete the file after changing
+them.
+
+Results go to `electric_rabe.nc`:
+
+| Variable | Dimensions | Description |
+| --- | --- | --- |
+| `lambda_off` | precession_frequency, collisionality | off-set $\lambda_\mathrm{off}$ of Eq. 2 [1] |
+| `lambda_off_modes` | + label_mode | contribution of each mode in the field line label |
+| `lambda_off_incompressible` | precession_frequency, collisionality | same with $\mathbf{E}\times\mathbf{B}/\langle B^2\rangle$ |
+| `nu_star`, `l_c` | collisionality | collisionality and mean free path [m] |
+| `Omega_hat` | precession_frequency | input precession frequencies [1/m] |
+| `nu_star_crit`, `l_c_crit` | surface | validity limit of the asymptotic model, as in `rabe.nc` |
+| `Omega_hat_limits` | collisionality | largest valid `Omega_hat` per collisionality [1/m] |
+| `Omega_hat_lowest_limit` | surface | smallest of `Omega_hat_limits` |
+| `R` | | major radius [m] |
+
+The model holds for `nu_star >= nu_star_crit` and `Omega_hat` below
+`Omega_hat_limits`. Above that limit the field line label drifts by more
+than the scale of the off-set pattern during one bounce in the boundary
+layer, and `lambda_off` is outside the model. The global attribute `radial_label` states whether the coefficients
+are per gradient of the effective radius or of $s_\mathrm{tor}$.
+
+For the example above, `nu_star_crit` is $3.2\times10^{-7}$, so
+`nu_star = 1e-3` is valid. `lambda_off` is $1.25\times10^{-3}$ at
+`Omega_hat = 0` and $2.19\times10^{-4}$ at `Omega_hat = 1e-3`, below the
+limit $1.34\times10^{-3}$ m$^{-1}$.
+
 ## Adjoint Gradients
 
 **Status: under active development.**
