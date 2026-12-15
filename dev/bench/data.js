@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796387274549,
+  "lastUpdate": 1797343148078,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -839,6 +839,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 25370,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "albert@tugraz.at",
+            "name": "Christopher Albert",
+            "username": "krystophny"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "59da519d58179bab12e9ddfb19e84c1281141d05",
+          "message": "Let calc_average_nabla_s take any field_t (fixes the test/internal build) (#161)\n\n* Move has_nabla_s and compute_nabla_s into field_t; calc_average_nabla_s takes any field\n\n* Document electric_rabe (#163)\n\n* Document electric_rabe: input, cache file, output and validity limits\n\n* update: Readme\n\n---------\n\nCo-authored-by: GeorgGrassler <100583655+GeorgGrassler@users.noreply.github.com>\n\n* Pin test/internal to the merge of rabe_internal!2\n\n---------\n\nCo-authored-by: GeorgGrassler <100583655+GeorgGrassler@users.noreply.github.com>",
+          "timestamp": "2026-12-15T13:47:54Z",
+          "tree_id": "944e0347fee5d2f075df0caa24353331e651ed83",
+          "url": "https://github.com/itpplasma/rabe/commit/59da519d58179bab12e9ddfb19e84c1281141d05"
+        },
+        "date": 1797343146946,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 1.0055,
+            "unit": "ratio",
+            "extra": "current: 25400 ms, baseline: 25260 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 25400,
             "unit": "ms"
           }
         ]
