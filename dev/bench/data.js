@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797343148078,
+  "lastUpdate": 1797345836131,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -874,6 +874,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 25400,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "albert@tugraz.at",
+            "name": "Christopher Albert",
+            "username": "krystophny"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "61621e0c32a8431af723066eaf06758fccdec876",
+          "message": "Zero the round-off residue of 1 - B*eta at a turning point (#162)",
+          "timestamp": "2026-12-15T14:33:05Z",
+          "tree_id": "739a0347567f51eef1fb7c647c4e6a172e245272",
+          "url": "https://github.com/itpplasma/rabe/commit/61621e0c32a8431af723066eaf06758fccdec876"
+        },
+        "date": 1797345835616,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 1.0043,
+            "unit": "ratio",
+            "extra": "current: 25610 ms, baseline: 25500 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 25610,
             "unit": "ms"
           }
         ]
