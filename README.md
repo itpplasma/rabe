@@ -259,6 +259,59 @@ The `remainder` is a proxy of how much $\lambda_{bB}^\mathrm{LC}$ differs
 from the actual $\lambda_{bB}^\mathrm{SC}$, but it does not include the
 effect of bootstrap resonances and is not yet fully validated.
 
+## Radial electric field: `electric_rabe`
+
+A radial electric field makes trapped particles precess in the field line
+label. This reduces the off-set $\lambda_\mathrm{off}$ of Eq. 2.
+`electric_rabe` computes $\lambda_\mathrm{off}$ for given collisionalities and
+precession frequencies on one flux surface.
+
+It reads `rabe.in` with the `&rabe_config` group above (`s_tor` holds exactly
+one surface) and a second group:
+
+```fortran
+&precession_config
+    Omega_hat = 0.0, 1.0e-3,      ! precession frequencies [1/m]
+    nu_star = 1.0e-3,             ! collisionalities, OR
+!   l_c = 2.0e4,                  ! mean free paths [m], l_c = pi*R/(2*nu_star)
+    n_eta = 200,                  ! eta grid points of the bounce integrals
+    calc_also_incompressible_exb = .false.
+/
+```
+
+`Omega_hat` is the poloidal precession frequency of the field line label
+divided by the particle speed $v$. `Omega_hat = 0` gives the off-set without
+precession. Give either `nu_star` or `l_c`. A run with both stops. With
+`calc_also_incompressible_exb = .true.` the off-set is also computed with
+the incompressible drift $\mathbf{E}\times\mathbf{B}/\langle B^2\rangle$ that
+DKES and MONKES use.
+
+Run it like `rabe.x`. From the repository root, after `make CONFIG=Release`,
+with the input of the golden test (its `field_file` is the linked QH
+equilibrium):
+
+```bash
+mkdir run_electric && cd run_electric
+cp ../test/golden/electric/input/rabe.in .
+ln -s ../test/integration/vmec/input/wout_LandremanPaul2021_QH_reactorScale_lowres_reference.nc .
+../build/electric_rabe
+```
+
+The bounce integrals are saved in `saved_bounce_integrals.dat` and reused
+by the next run in the same directory, so a scan over `Omega_hat` or
+`nu_star` costs little. A run whose field, `&rabe_config` or `n_eta` does not
+match the saved file stops with an error. Delete the file after changing
+them. Results go to `electric_rabe.nc` (see their meta info for explanation of
+individual quantities).
+
+The model holds for `nu_star >= nu_star_crit` and `Omega_hat` below
+`Omega_hat_limits`. Above that limit the field line label drifts by more
+than the scale of the off-set pattern during one bounce in the boundary
+layer, and `lambda_off` is outside the model. Coefficients are given
+per gradient of some radial coordinate which is specified in the global
+attribute `radial_label` which can be different from the surface
+label $s_\mathrm{tor}$.
+
 ## Adjoint Gradients
 
 **Status: under active development.**
