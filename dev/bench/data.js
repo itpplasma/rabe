@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797445930213,
+  "lastUpdate": 1797446219786,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -944,6 +944,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 31600,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "albert@tugraz.at",
+            "name": "Christopher Albert",
+            "username": "krystophny"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "8bc6bd913f66364b7b31b7dcb09826b9e12fbeea",
+          "message": "Declare the origin check as (M_pol, N_tor) and count spline intervals in the accuracy bound (#124)\n\n* Preserve helicity arguments and count spline intervals in accuracy bounds\n\n* Declare the origin check as (M_pol, N_tor) and test it with QA helicity\n\nRestores the intended argument order in the declaration instead of\nnaming the arguments at the call. The QA case in test_check_field_origin\nfails when M_pol and N_tor are exchanged, which the existing M_pol =\nN_tor cases cannot detect. It replaces the separate field-line test.",
+          "timestamp": "2026-12-16T18:17:35Z",
+          "tree_id": "c71ff3cd8c26951d2c3057ef6b27828d8f5f29de",
+          "url": "https://github.com/itpplasma/rabe/commit/8bc6bd913f66364b7b31b7dcb09826b9e12fbeea"
+        },
+        "date": 1797446218815,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 1.0007,
+            "unit": "ratio",
+            "extra": "current: 29480 ms, baseline: 29460 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 29480,
             "unit": "ms"
           }
         ]
