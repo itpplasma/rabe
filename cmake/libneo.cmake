@@ -1,6 +1,6 @@
 # Override with -DITP_LIBNEO_REF=<branch|tag|sha> or use a local checkout with
 # -DFETCHCONTENT_SOURCE_DIR_LIBNEO=<dir>; see README.
-set(RABE_LIBNEO_REF ca49926c784b1f4dece35b8252b9cbdf602c45cb)
+set(RABE_LIBNEO_REF af9da0d8c6db9a9f6385bacb02dbfb63abd37df6)
 
 # libneo is built in-tree from its own CMakeLists (either a local checkout
 # or fetched), so it inherits our -Wall/-Wextra/... Debug flags. We do not
