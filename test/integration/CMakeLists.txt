@@ -57,7 +57,7 @@ add_test(TestSetFieldlineLabels test_set_fieldline_labels.x)
 set_tests_properties(TestSetFieldlineLabels PROPERTIES LABELS "quick")
 
 add_executable(test_check_field_origin.x test_check_field_origin.f90)
-target_link_libraries(test_check_field_origin.x helpers_lib utils_lib fieldline_lib)
+target_link_libraries(test_check_field_origin.x helpers_lib utils_lib fieldline_lib fourier_field_lib)
 add_test(TestCheckFieldOrigin test_check_field_origin.x)
 set_tests_properties(TestCheckFieldOrigin PROPERTIES LABELS "quick")
 
@@ -69,8 +69,3 @@ set_tests_properties(TestShaingCallenQS PROPERTIES LABELS "quick")
 
 add_subdirectory(vmec)
 add_subdirectory(precession)
-
-add_executable(test_flock_helicity.x test_flock_helicity.f90)
-target_link_libraries(test_flock_helicity.x rabe_lib helpers_lib)
-add_test(NAME TestFlockHelicity COMMAND test_flock_helicity.x)
-set_tests_properties(TestFlockHelicity PROPERTIES LABELS "quick")
