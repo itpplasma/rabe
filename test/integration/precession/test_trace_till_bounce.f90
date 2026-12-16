@@ -9,7 +9,7 @@ program test_trace_till_bounce
 
     implicit none
 
-    real(dp), parameter :: reltol = 1e-6, abstol = 1e-20
+    real(dp), parameter :: reltol = 3e-4, abstol = 1e-20
     character(len=*), parameter :: nc_filename = &
                       "input/wout_LandremanPaul2021_QA_reactorScale_lowres_reference.nc"
 
@@ -38,19 +38,17 @@ program test_trace_till_bounce
     z_start = 0.0_dp
  z_start(1:5) = [0.5_dp, 6.2319269065015011_dp, 0.34860621153343652_dp, 1.0_dp, -0.1_dp]
 
-    ! Regenerated for libneo 9f7e77f (VMEC splines per field period since
-    ! libneo PR 514, legacy Boozer construction) with gfortran 11 Debug from
-    ! the Nix development shell as in CI.
-
-    z_bounce_ref(1, :) = [4.0419424226316591e-01, 6.0365549195830850e+00, &
-                          5.0430643214192354e+00, 9.9999999999999989e-01, &
-                          3.2297015761728626e-21]
-    z_bounce_ref(2, :) = [4.0496451025423463e-01, 6.0433142572524723e+00, &
-                          1.7567389189164186e+00, 1.0000000000000000e+00, &
-                          -4.4096980529190367e-21]
-    z_bounce_ref(3, :) = [4.0165084486081126e-01, 6.0609785215403953e+00, &
-                          4.8164964265454451e+00, 9.9999999999999967e-01, &
-                          2.2285330520427590e-22]
+    ! SIMPLE's bounce points. The libneo spline grids move rabe's by up to
+    ! 1.2e-4 relative, hence reltol.
+    z_bounce_ref(1, :) = [4.0419130794376634e-01, 6.0365708273104213e+00, &
+                          5.0430593251401215e+00, 1.0000000000000002e+00, &
+                          -2.7822181191809768e-21]
+    z_bounce_ref(2, :) = [4.0493842511538775e-01, 6.0434631646087142e+00, &
+                          1.7569417065699922e+00, 9.9999999999999989e-01, &
+                          2.1000115451565121e-21]
+    z_bounce_ref(3, :) = [4.0164172878932580e-01, 6.0610633762317665e+00, &
+                          4.8167018386562095e+00, 1.0000000000000000e+00, &
+                          -5.2359841756454391e-21]
 
     do i_bounce = 1, n_bounces
         call trace_orbit_till_bounce(z_start, z_end)

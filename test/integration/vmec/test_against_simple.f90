@@ -7,8 +7,10 @@ program test_against_simple
     implicit none
 
     !> The references come from SIMPLE. Spline grids and compile options move
-    !> rabe's values by up to 6e-6 relative, derivatives by up to 6e-4 of the
-    !> largest component of their vector, so vectors are compared on that scale.
+    !> rabe's values by up to 6e-6 relative and derivatives by up to 6e-4 of the
+    !> largest component of their vector. Each component is compared relative to
+    !> itself, with that fraction of the largest component as the absolute floor
+    !> for components near zero.
     real(dp) :: reltol = 1e-5, abstol = 1e-11
     real(dp) :: vectol = 1e-5, vectol_der = 1e-3
     character(len=*), parameter :: nc_filename = "input/wout_LandremanPaul2021_QA_reactorScale_lowres_reference.nc"
@@ -118,7 +120,7 @@ program test_against_simple
             print *, "Absolute error: ", abs(sqrtg - sqrtg_ref(case))
             test_failed = .true.
         end if
-        if (not_same(bder, bder_ref(case, :), reltol_in=0.0_dp, &
+        if (not_same(bder, bder_ref(case, :), reltol_in=vectol_der, &
                      abstol_in=vectol_der*maxval(abs(bder_ref(case, :))))) then
             print *, "---------------------------------------------------"
             print *, "test_against_simple failed: Bder for case ", case
@@ -130,7 +132,7 @@ program test_against_simple
             test_failed = .true.
         end if
         hcovar = hcovar/cm2m
-        if (not_same(hcovar, hcovar_ref(case, :), reltol_in=0.0_dp, &
+        if (not_same(hcovar, hcovar_ref(case, :), reltol_in=vectol, &
                      abstol_in=vectol*maxval(abs(hcovar_ref(case, :))))) then
             print *, "---------------------------------------------------"
             print *, "test_against_simple failed: hcovar for case ", case
@@ -142,7 +144,7 @@ program test_against_simple
             test_failed = .true.
         end if
         hctrvr = hctrvr*cm2m
-        if (not_same(hctrvr, hctrvr_ref(case, :), reltol_in=0.0_dp, &
+        if (not_same(hctrvr, hctrvr_ref(case, :), reltol_in=vectol, &
                      abstol_in=vectol*maxval(abs(hctrvr_ref(case, :))))) then
             print *, "---------------------------------------------------"
             print *, "test_against_simple failed: hctrvr for case ", case
@@ -154,7 +156,7 @@ program test_against_simple
             test_failed = .true.
         end if
         hcurl = hcurl*cm2m**2.0_dp
-        if (not_same(hcurl, hcurl_ref(case, :), reltol_in=0.0_dp, &
+        if (not_same(hcurl, hcurl_ref(case, :), reltol_in=vectol_der, &
                      abstol_in=vectol_der*maxval(abs(hcurl_ref(case, :))))) then
             print *, "---------------------------------------------------"
             print *, "test_against_simple failed: hcurl for case ", case
