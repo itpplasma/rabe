@@ -60,7 +60,7 @@ call get_labels(max_n_fieldlines, iota, M_pol, N_tor, nfp, xi_0, approx_iota)
 - Grid is constructed so symmetry points xi_0=pi and xi_0=pi-iota_p
   are either on the grid or symmetric between two grid points
 
-**Helper:** `suspect_omnigenous_origin_not_minimum(field, N_tor, M_pol, phi_tol)` —
+**Helper:** `suspect_omnigenous_origin_not_minimum(field, M_pol, N_tor, retol)` —
 checks whether the origin is a B minimum (required assumption).
 
 **Fourier analysis:** `fourier_transform_over_label(fieldlines, fieldline_modes)` —

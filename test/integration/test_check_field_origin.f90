@@ -3,6 +3,7 @@ program test_check_field_origin
     use mock_field, only: mock_field_t
     use mock_perturbed_field, only: mock_perturbed_field_t
     use field_checks, only: suspect_omnigenous_origin_not_minimum
+    use fourier_field, only: fourier_field_t, fourier_field_init
 
     implicit none
 
@@ -11,6 +12,7 @@ program test_check_field_origin
     real(dp) :: eps
     type(mock_field_t) :: base_field
     type(mock_perturbed_field_t) :: field
+    type(fourier_field_t) :: qa_field
     logical :: test_failed
 
     test_failed = .false.
@@ -21,7 +23,7 @@ program test_check_field_origin
     ! eps = 1/5: origin should still be a minimum -> false
     eps = 0.2_dp
     call field%mock_perturbed_field_init(base_field, 2.0_dp, 0.0_dp, eps)
-    if (suspect_omnigenous_origin_not_minimum(field, N_tor, M_pol)) then
+    if (suspect_omnigenous_origin_not_minimum(field, M_pol, N_tor)) then
         print *, "-------------------------------------------------------------"
         print *, "test_check_field_origin failed: eps=1/5 should not be suspect"
         test_failed = .true.
@@ -30,7 +32,7 @@ program test_check_field_origin
     ! eps = 1/2: origin should still be a small maximum bump, still -> false
     eps = 0.5_dp
     call field%mock_perturbed_field_init(base_field, 2.0_dp, 0.0_dp, eps)
-    if (suspect_omnigenous_origin_not_minimum(field, N_tor, M_pol)) then
+    if (suspect_omnigenous_origin_not_minimum(field, M_pol, N_tor)) then
         print *, "-------------------------------------------------------------"
         print *, "test_check_field_origin failed: eps=1/2 should not be suspect"
         test_failed = .true.
@@ -39,7 +41,7 @@ program test_check_field_origin
     ! eps = 1: origin is a significant maximum, violation too strong -> true
     eps = 1.0_dp
     call field%mock_perturbed_field_init(base_field, 2.0_dp, 0.0_dp, eps)
-    if (.not. suspect_omnigenous_origin_not_minimum(field, N_tor, M_pol)) then
+    if (.not. suspect_omnigenous_origin_not_minimum(field, M_pol, N_tor)) then
         print *, "-------------------------------------------------------------"
         print *, "test_check_field_origin failed: eps=1 should be suspect"
         test_failed = .true.
@@ -51,7 +53,7 @@ program test_check_field_origin
     ! eps = 1/5: origin is already a maximum -> true
     eps = 0.2_dp
     call field%mock_perturbed_field_init(base_field, 2.0_dp, 0.0_dp, eps)
-    if (.not. suspect_omnigenous_origin_not_minimum(field, N_tor, M_pol)) then
+    if (.not. suspect_omnigenous_origin_not_minimum(field, M_pol, N_tor)) then
         print *, "-------------------------------------------------------------"
         print *, "test_check_field_origin failed: maximum at origin should be suspect"
         test_failed = .true.
@@ -59,10 +61,21 @@ program test_check_field_origin
 
     eps = -0.2_dp
     call field%mock_perturbed_field_init(base_field, 2.0_dp, 0.0_dp, eps)
-    if (.not. suspect_omnigenous_origin_not_minimum(field, N_tor, M_pol)) then
+    if (.not. suspect_omnigenous_origin_not_minimum(field, M_pol, N_tor)) then
         print *, "-------------------------------------------------------------"
         print *, "test_check_field_origin failed: "
         print *, "small local minimum on top of maximum at origin should be suspect"
+        test_failed = .true.
+    end if
+
+    ! QA helicity M_pol=1, N_tor=0 tells the arguments apart, M_pol=N_tor
+    ! above does not. B = 1.5 - 0.3*cos(theta) + 0.3*cos(phi) has its
+    ! minimum at the origin of the well |theta| <= pi -> false
+    call fourier_field_init(qa_field, [0, 1, 0], [0, 0, 1], &
+                            [1.5_dp, -0.3_dp, 0.3_dp], 0.0_dp, 1.0_dp)
+    if (suspect_omnigenous_origin_not_minimum(qa_field, 1.0_dp, 0.0_dp)) then
+        print *, "-------------------------------------------------------------"
+        print *, "test_check_field_origin failed: QA origin should not be suspect"
         test_failed = .true.
     end if
 
