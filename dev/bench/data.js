@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797446219786,
+  "lastUpdate": 1798491993435,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -979,6 +979,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 29480,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "georg.grassler+bot@student.tugraz.at",
+            "name": "gg-codebot",
+            "username": "gg-codebot"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "86ddef8a29182c7c6c897d03c1f88d5377a379d9",
+          "message": "ci: wheels build again (macos-15, OpenBLAS, f90wrap-readable interface) (#166)\n\n* ci: build macOS wheels on macos-15\n\nThe macos-14 runner image is no longer supported ('macos-14-arm64-us-default'\nis not supported), so the macOS job was cancelled after 1 s and the weekly\nwheel workflow never completed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: install OpenBLAS in the manylinux wheel build\n\nlibneo af9da0d (#165) needs BLAS and LAPACK, which the manylinux_2_28\nimage lacks: CMake stopped with 'Could NOT find BLAS'.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* fix: example_fourier passes n_grid_in, renamed in #117\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* fix: evaluate's interface is abstract, so f90wrap wraps field_3D_t as a class\n\nSince #161, field_t has a concrete compute_nabla_s, which f90wrap copies\nonto every child of the abstract field_t. Its copy for field_3D_t was\ndeclared through a pointer to field_3D_t but called through %p%obj%, so\nthe Python bindings did not compile. f90wrap boxes a type in obj only if\nit finds it as class(...) somewhere; the only class(field_3D_t) sits in\nthe interface of the deferred evaluate, and f90wrap reads class(...)\narguments in an abstract interface but not in a plain interface block.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Bot <bot@Testers-MacBook-Pro.local>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:51:12Z",
+          "tree_id": "c5302fb74aac0c7bda6c652b22e57b2d805b06ed",
+          "url": "https://github.com/itpplasma/rabe/commit/86ddef8a29182c7c6c897d03c1f88d5377a379d9"
+        },
+        "date": 1798491992124,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 0.9945,
+            "unit": "ratio",
+            "extra": "current: 30730 ms, baseline: 30900 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 30730,
             "unit": "ms"
           }
         ]
