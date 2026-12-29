@@ -9,7 +9,7 @@ program test_trace_till_bounce
 
     implicit none
 
-    real(dp), parameter :: reltol = 1e-6, abstol = 1e-20
+    real(dp), parameter :: reltol = 3e-4, abstol = 1e-20
     character(len=*), parameter :: nc_filename = &
                       "input/wout_LandremanPaul2021_QA_reactorScale_lowres_reference.nc"
 
@@ -36,8 +36,10 @@ program test_trace_till_bounce
     dtaumin_in = 2.0_dp*pi*bfield%R*1e2/128.0_dp
     call params_init(dtaumin_in=dtaumin_in)
     z_start = 0.0_dp
-    z_start(1:5) = [0.5_dp, 6.2319269065015011_dp, 0.34860621153343652_dp, 1.0_dp, -0.1_dp]
+ z_start(1:5) = [0.5_dp, 6.2319269065015011_dp, 0.34860621153343652_dp, 1.0_dp, -0.1_dp]
 
+    ! SIMPLE's bounce points. The libneo spline grids move rabe's by up to
+    ! 1.2e-4 relative, hence reltol.
     z_bounce_ref(1, :) = [4.0419130794376634e-01, 6.0365708273104213e+00, &
                           5.0430593251401215e+00, 1.0000000000000002e+00, &
                           -2.7822181191809768e-21]
