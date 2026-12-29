@@ -18,7 +18,7 @@ jobs:
     - name: Install pandoc and LaTeX
       run: |
         sudo apt-get update
-        sudo apt-get install -y pandoc texlive-latex-base texlive-fonts-recommended texlive-latex-extra
+        sudo apt-get install -y pandoc texlive-latex-base texlive-fonts-recommended texlive-latex-extra librsvg2-bin
 
     - name: Build PDF
       run: pandoc README.md -o README.pdf --pdf-engine=pdflatex
