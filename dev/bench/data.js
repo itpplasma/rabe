@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798493183438,
+  "lastUpdate": 1798554079195,
   "repoUrl": "https://github.com/itpplasma/rabe",
   "entries": {
     "Benchmark": [
@@ -1049,6 +1049,41 @@ window.BENCHMARK_DATA = {
           {
             "name": "execution time (current, Release)",
             "value": 30840,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "georg.grassler+bot@student.tugraz.at",
+            "name": "gg-codebot",
+            "username": "gg-codebot"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "e8226280a442b11230b079f1e3509ec4629b2a15",
+          "message": "ci: release PDF converts the SVG docs badge (#168)\n\npandoc needs rsvg-convert to turn the shields.io badge into something\npdflatex can include; without it the PDF fails with 'Unknown graphics\nextension: .svg' (v2026.05.26 and v2026.12.28).\n\nCo-authored-by: Bot <bot@Testers-MacBook-Pro.local>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T14:08:06Z",
+          "tree_id": "64926f07f86acd8652a2df486d6c2a35676d6fb0",
+          "url": "https://github.com/itpplasma/rabe/commit/e8226280a442b11230b079f1e3509ec4629b2a15"
+        },
+        "date": 1798554078206,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "execution time ratio (current/baseline)",
+            "value": 0.9912,
+            "unit": "ratio",
+            "extra": "current: 30450 ms, baseline: 30720 ms"
+          },
+          {
+            "name": "execution time (current, Release)",
+            "value": 30450,
             "unit": "ms"
           }
         ]
